@@ -86,6 +86,10 @@ BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom loglevel=1
 BOARD_KERNEL_BASE := 0x00200000
 BOARD_PAGE_SIZE := 2048
 
+# build/core/tasks/kernel.mk auto-detects kernel/<vendor>/<device> as source.
+# The exact W619 source is unavailable, so force its prebuilt branch even though
+# this repository stores the binary at that conventional path.
+TARGET_KERNEL_SOURCE := kernel/ktouch/msm7627a/.no-kernel-source
 TARGET_PREBUILT_KERNEL := kernel/ktouch/msm7627a/zImage
 
 # --- 5. NAND & YAFFS2 分区精准配置 (基于真实 cat /proc/mtd) ---
