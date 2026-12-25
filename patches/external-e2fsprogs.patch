@@ -1,0 +1,56 @@
+diff --git a/e2fsck/Android.mk b/e2fsck/Android.mk
+index 3053c673292bb853a950859fe87ed3712edbf28a..c836deb14db386a37a8776b2ba4718aa72855895 100644
+--- a/e2fsck/Android.mk
++++ b/e2fsck/Android.mk
+@@ -177,6 +177,7 @@ LOCAL_MODULE_STEM := e2fsck
+ LOCAL_FORCE_STATIC_EXECUTABLE := true
+ include $(BUILD_EXECUTABLE)
+ 
++ifneq ($(BOARD_RECOVERY_OMIT_EXTRA_TOOLS),true)
+ include $(CLEAR_VARS)
+ 
+ LOCAL_SRC_FILES := $(e2fsck_src_files)
+@@ -193,6 +194,7 @@ LOCAL_UNSTRIPPED_PATH := $(PRODUCT_OUT)/symbols/recovery
+ LOCAL_MODULE_STEM := e2fsck
+ LOCAL_FORCE_STATIC_EXECUTABLE := true
+ include $(BUILD_EXECUTABLE)
++endif
+ 
+ include $(CLEAR_VARS)
+ 
+diff --git a/misc/Android.mk b/misc/Android.mk
+index 43d2ac8661d5c4b60455989a41dc00c567b3be0c..8bad929aa94d3a744597ddbaf4d8c32024b8b2cc 100644
+--- a/misc/Android.mk
++++ b/misc/Android.mk
+@@ -79,6 +79,7 @@ LOCAL_MODULE_STEM := mke2fs
+ LOCAL_FORCE_STATIC_EXECUTABLE := true
+ include $(BUILD_EXECUTABLE)
+ 
++ifneq ($(BOARD_RECOVERY_OMIT_EXTRA_TOOLS),true)
+ include $(CLEAR_VARS)
+ 
+ LOCAL_SRC_FILES := $(mke2fs_src_files)
+@@ -94,6 +95,7 @@ LOCAL_UNSTRIPPED_PATH := $(PRODUCT_OUT)/symbols/recovery
+ LOCAL_MODULE_STEM := mke2fs
+ LOCAL_FORCE_STATIC_EXECUTABLE := true
+ include $(BUILD_EXECUTABLE)
++endif
+ 
+ include $(CLEAR_VARS)
+ 
+@@ -196,6 +198,7 @@ LOCAL_FORCE_STATIC_EXECUTABLE := true
+ 
+ include $(BUILD_EXECUTABLE)
+ 
++ifneq ($(BOARD_RECOVERY_OMIT_EXTRA_TOOLS),true)
+ include $(CLEAR_VARS)
+ 
+ LOCAL_SRC_FILES := $(tune2fs_src_files)
+@@ -212,6 +215,7 @@ LOCAL_MODULE_STEM := tune2fs
+ LOCAL_FORCE_STATIC_EXECUTABLE := true
+ 
+ include $(BUILD_EXECUTABLE)
++endif
+ 
+ include $(CLEAR_VARS)
+ 

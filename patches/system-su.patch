@@ -1,0 +1,44 @@
+diff --git a/Android.mk b/Android.mk
+index 7bd51bb1eaf1e9d24bfee5097fc63fdc6d2ce77b..dc3d1559825b399e83a9a8795e9632c561e82f56 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -9,7 +9,7 @@ LOCAL_STATIC_LIBRARIES := \
+     libc \
+ 
+ LOCAL_MODULE_PATH := $(TARGET_OUT_OPTIONAL_EXECUTABLES)
+-LOCAL_MODULE_TAGS := eng debug
++LOCAL_MODULE_TAGS := optional
+ LOCAL_FORCE_STATIC_EXECUTABLE := true
+ 
+-include $(BUILD_EXECUTABLE)
+\ No newline at end of file
++include $(BUILD_EXECUTABLE)
+diff --git a/su.c b/su.c
+index d36eaedd65db2eb472ca0897fabbabadb440b774..842a58a22d79faf9266118b16d89b59cfb302a0b 100644
+--- a/su.c
++++ b/su.c
+@@ -475,17 +475,18 @@ int main(int argc, char *argv[])
+             memcpy(enabled, data, len + 1);
+         free(data);
+     } else
+-        memcpy(enabled, "1", 2);
++        // W619 default: allow apps and ADB requests. Apps still require the
++        // Superuser prompt/database; ADB itself remains opt-in at boot.
++        memcpy(enabled, "3", 2);
+ 
+     ctx.umask = umask(027);
+ 
+     // CyanogenMod-specific behavior
+     if (strlen(cm_version) > 0) {
+-        // only allow su on debuggable builds
+-        if (strcmp("1", debuggable) != 0) {
+-            LOGE("Root access is disabled on non-debug builds");
+-            deny(&ctx);
+-        }
++        // W619 keeps user builds non-debuggable (ro.secure=1,
++        // ro.debuggable=0) but deliberately retains CM Superuser. Do not
++        // reject root solely because the build is not debuggable; the
++        // root_access setting and Superuser database still gate callers.
+ 
+         // enforce persist.sys.root_access on non-eng builds
+         if (strcmp("eng", build_type) != 0 &&

@@ -1,0 +1,32 @@
+diff --git a/pico/Android.mk b/pico/Android.mk
+index 6203ba99f01dae2e0103c46fee1bf8a8fb2331fa..1bda3db4655167d2c8790965d5eb1a6142394b50 100755
+--- a/pico/Android.mk
++++ b/pico/Android.mk
+@@ -1,3 +1,6 @@
++ifeq ($(W619_SLIM_APPS),true)
++# W619: Pico TTS fully removed.
++else
+ # SVOX Pico TTS Engine
+ # This makefile builds both an activity and a shared library.
+ 
+@@ -130,3 +133,4 @@ LOCAL_SHARED_LIBRARIES := \
+         libdl
+ 
+ include $(BUILD_SHARED_LIBRARY)
++endif
+diff --git a/pico/lang/all_pico_languages.mk b/pico/lang/all_pico_languages.mk
+index 2b0cd7ef10cb050657091a478ff6277d1c5561a4..555650f9f712cbf02d0ab6abd84290f5390f9184 100644
+--- a/pico/lang/all_pico_languages.mk
++++ b/pico/lang/all_pico_languages.mk
+@@ -14,9 +14,11 @@
+ 
+ # This file simply inherits from all the know language packs.
+ 
++ifneq ($(W619_SLIM_APPS),true)
+ $(call inherit-product, external/svox/pico/lang/PicoLangDeDeInSystem.mk)
+ $(call inherit-product, external/svox/pico/lang/PicoLangEnGBInSystem.mk)
+ $(call inherit-product, external/svox/pico/lang/PicoLangEnUsInSystem.mk)
+ $(call inherit-product, external/svox/pico/lang/PicoLangEsEsInSystem.mk)
+ $(call inherit-product, external/svox/pico/lang/PicoLangFrFrInSystem.mk)
+ $(call inherit-product, external/svox/pico/lang/PicoLangItItInSystem.mk)
++endif

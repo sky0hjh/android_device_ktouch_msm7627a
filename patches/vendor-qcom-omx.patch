@@ -1,0 +1,13 @@
+diff --git a/omxcore/inc/OMX_QCOMExtns.h b/omxcore/inc/OMX_QCOMExtns.h
+index 882b62de2228118d1f50f79bfb4dde047229e95e..45f7098bda20c13b2f14e4ccbd1707e3331b77f8 100644
+--- a/omxcore/inc/OMX_QCOMExtns.h
++++ b/omxcore/inc/OMX_QCOMExtns.h
+@@ -843,7 +843,7 @@ typedef struct QOMX_INDEXTIMESTAMPREORDER {
+ 	OMX_VERSIONTYPE nVersion;
+ 	OMX_U32 nPortIndex;
+ 	OMX_BOOL bEnable;
+-};
++} QOMX_INDEXTIMESTAMPREORDER;
+ 
+ #define OMX_QCOM_INDEX_PARAM_VIDEO_SYNCFRAMEDECODINGMODE "OMX.QCOM.index.param.video.SyncFrameDecodingMode"
+ #define OMX_QCOM_INDEX_PARAM_INDEXEXTRADATA "OMX.QCOM.index.param.IndexExtraData"

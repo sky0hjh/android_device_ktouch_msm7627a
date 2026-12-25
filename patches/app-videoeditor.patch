@@ -1,0 +1,14 @@
+diff --git a/Android.mk b/Android.mk
+index 4b14c59dc5c4fba4e077a74d7883766db7729a0b..c027a60c4f8605143a9d69c9c9e8540f8eb1509b 100755
+--- a/Android.mk
++++ b/Android.mk
+@@ -14,7 +14,9 @@ LOCAL_PROGUARD_ENABLED := disabled
+ 
+ #LOCAL_SDK_VERSION := current
+ 
++ifneq ($(W619_SLIM_APPS),true)
+ include $(BUILD_PACKAGE)
++endif
+ 
+ ##################################################
+ include $(CLEAR_VARS)

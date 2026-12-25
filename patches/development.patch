@@ -1,0 +1,13 @@
+diff --git a/apps/Development/Android.mk b/apps/Development/Android.mk
+index 1cef54881c749f77b8ed0041342eae10b5bb2e5e..e872c8da69c2b45b051fb95ecd2f816c0e5f96d4 100644
+--- a/apps/Development/Android.mk
++++ b/apps/Development/Android.mk
+@@ -11,4 +11,8 @@ LOCAL_SRC_FILES := $(call all-subdir-java-files) \
+ LOCAL_PACKAGE_NAME := Development
+ LOCAL_CERTIFICATE := platform
+ 
++# W619 user package omits the eng-only Dev Tools app. CM9's common product
++# config names Development unconditionally, so omit its module definition.
++ifneq ($(W619_SLIM_APPS),true)
+ include $(BUILD_PACKAGE)
++endif

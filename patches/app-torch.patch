@@ -1,0 +1,11 @@
+diff --git a/Android.mk b/Android.mk
+index a9f6318c0d5fb60a8d7f08f20edeb5e68ac1d0d1..907cc1df28b50d923cc3f2cb86c308abd84563ba 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -20,4 +20,6 @@ include $(CLEAR_VARS)
+ LOCAL_SRC_FILES := $(call all-subdir-java-files)
+ LOCAL_PACKAGE_NAME := Torch
+ LOCAL_CERTIFICATE := platform
++ifneq ($(W619_SLIM_APPS),true)
+ include $(BUILD_PACKAGE)
++endif
