@@ -3,7 +3,7 @@ set -eu
 ROOT=/home/LighTracer/android_cm9/cm9
 if [ "$#" -ge 1 ]; then ROOT=$1; fi
 for repo in \
-  bionic bootable/recovery build development external/busybox external/e2fsprogs \
+  bionic bootable/recovery build dalvik development external/busybox external/e2fsprogs \
   external/svox external/zlib frameworks/base hardware/libhardware_legacy \
   packages/apps/Email packages/apps/Exchange packages/apps/QuickSearchBox \
   packages/apps/SpeechRecorder packages/apps/Superuser packages/apps/Torch \

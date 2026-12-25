@@ -22,6 +22,7 @@ overlays. No signing keys are stored here.
 | `bionic/libc/zoneinfo` | IANA 2026f fat TZif data | Correct current timezone/DST rules; old bionic needs the 32-bit fat block |
 | `bootable/recovery` | Key/back/advanced menu, root recovery ADB, compact images, omit raw tool copies | Makes power-key confirm, fastboot/poweroff, back navigation and ADB usable within the real 10 MiB recovery partition |
 | `build/core/Makefile` | `ro.debuggable=1` only in recovery `default.prop` | Keeps installed user system non-debuggable while recovery adbd runs as root |
+| `dalvik/vm/native` | Unconditional `<sys/resource.h>` | Existing include is guarded to GCC 4.7 only; newer host compilers otherwise lack `struct rlimit`/`setrlimit` |
 | `development`, seven CM apps, `external/svox`, video packages | `W619_SLIM_APPS` build gates | Prior tests showed a late product `filter-out` does not remove inherited modules; this removes Dev Tools, unwanted APKs, Pico TTS libraries/language data and sample videos |
 | `external/e2fsprogs` | Skip duplicate static recovery tool targets | The device recovery overlay supplies the same tools compressed; normal target/host tools remain |
 | `external/busybox` | Reduced applet config plus generated headers | Fits recovery while retaining shell, tar, gzip, awk, filesystem and Nandroid commands |
@@ -41,7 +42,6 @@ overlays. No signing keys are stored here.
 
 | Component | Removed change | Reason |
 | --- | --- | --- |
-| `dalvik` | Added `<sys/resource.h>` include | The same header was already included a few lines earlier |
 | `hardware/qcom/display` | Added visibility/export-dynamic flags | They were placed before `include $(CLEAR_VARS)` and had no effect |
 | `build/core/binary.mk` | Global removal of plain `-Werror` | Not device-specific; dropped under minimization and validated by the final rebuild |
 | `system/core/rootdir/init.rc` | Vendor eMMC mounts, touch-event sysfs writes, duplicate mkdir/mount lines | Refer to another board and are unused on W619's NAND layout |

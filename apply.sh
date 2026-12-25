@@ -12,6 +12,7 @@ git -C "$ROOT/bionic" apply --check --binary "$HERE/patches/bionic.patch"
 for spec in \
   "bootable/recovery bootable-recovery" \
   "build build" \
+  "dalvik dalvik" \
   "development development" \
   "external/busybox external-busybox" \
   "external/e2fsprogs external-e2fsprogs" \
@@ -40,6 +41,7 @@ apply_patch bionic bionic
 for spec in \
   "bootable/recovery bootable-recovery" \
   "build build" \
+  "dalvik dalvik" \
   "development development" \
   "external/busybox external-busybox" \
   "external/e2fsprogs external-e2fsprogs" \

@@ -1,0 +1,12 @@
+diff --git a/vm/native/dalvik_system_Zygote.cpp b/vm/native/dalvik_system_Zygote.cpp
+index 82246568989cafbcaed6adb9c2b40d7244081a22..4fe68e9546d2106e53bcd646ac45d2aeedbf111f 100644
+--- a/vm/native/dalvik_system_Zygote.cpp
++++ b/vm/native/dalvik_system_Zygote.cpp
+@@ -32,6 +32,7 @@
+ #include <errno.h>
+ #include <paths.h>
+ #include <sys/personality.h>
++#include <sys/resource.h>
+ 
+ #if defined(HAVE_PRCTL)
+ # include <sys/prctl.h>
