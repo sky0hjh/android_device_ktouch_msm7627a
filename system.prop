@@ -1,0 +1,73 @@
+#
+# system.prop for Tianyu W619 (MSM7627A / Adreno 200)
+#
+
+# --- 1. USB: MTP only by default; ADB is opt-in, not enabled at boot ---
+persist.sys.usb.config=mtp
+
+# --- 2. RIL & Telephony (Qualcomm Modem) ---
+rild.libpath=/system/lib/libril-qc-1.so
+rild.libargs=-d /dev/smd0
+# The vendor libril reports Qualcomm unsolicited responses 1035/1038.
+# CM9 base RIL throws on them; QualcommSharedRIL handles both.
+ro.telephony.ril_class=QualcommSharedRIL
+ro.use_data_netmgrd=true
+# Official V0804 enables QCRIL's DSDS path but does not set ro.multi.rild.
+# Its class_main script therefore does not start a second rild process.
+persist.dsds.enabled=true
+persist.radio.net_pref_0=0
+persist.radio.net_pref_1=1
+ril.subscription.types=NV,RUIM
+DEVICE_PROVISIONED=1
+keyguard.no_require_sim=1
+ro.config.ehrpd=true
+
+# --- 3. Display & Graphics (Adreno 200 / MDP) ---
+ro.opengles.version=131072
+debug.sf.hw=1
+debug.composition.7x27A.type=mdp
+hwui.render_dirty_regions.7x27A=false
+debug.enabletr.7x27A=false
+debug.enabletr=false
+# msm7x27a partial dirty-region updates leave dialog areas stale; force full redraw.
+hwui.render_dirty_regions=false
+# Eng builds enable StrictMode red-border flashes by default.
+persist.sys.strictmode.disable=true
+ro.sf.lcd_density=160
+ro.qualcomm.cabl=0
+
+# --- 4. Default locale and timezone ---
+persist.sys.language=zh
+persist.sys.country=CN
+persist.sys.timezone=Asia/Shanghai
+
+# --- 4. Media & Stagefright Acceleration ---
+media.stagefright.enable-player=true
+media.stagefright.enable-meta=false
+media.stagefright.enable-scan=true
+media.stagefright.enable-http=true
+media.stagefright.enable-fma2dp=true
+media.stagefright.enable-aac=true
+media.stagefright.enable-qcp=true
+audio.legacy.postproc=true
+
+# --- 5. Connectivity & FM ---
+wifi.interface=wlan0
+wifi.supplicant_scan_interval=15
+ro.fm.analogpath.supported=true
+ro.fm.transmitter=false
+ro.fm.mulinst.recording.support=false
+
+# --- 6. Dalvik & Performance Tuning (512MB RAM Optimization) ---
+# Allow both apps and manually-enabled ADB to request root. Apps still go
+# through the Superuser prompt/database; ADB remains off by default.
+persist.sys.root_access=3
+dalvik.vm.heapstartsize=5m
+dalvik.vm.heapgrowthlimit=48m
+dalvik.vm.heapsize=128m
+dalvik.vm.heaputilization=0.25
+dalvik.vm.heapidealfree=8388608
+dalvik.vm.heapconcurrentstart=2097152
+dev.pm.dyn_samplingrate=1
+dev.pm.dyn_sample_period=700000
+ro.max.fling_velocity=4000

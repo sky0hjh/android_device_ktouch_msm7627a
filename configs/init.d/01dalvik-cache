@@ -1,0 +1,17 @@
+#!/system/bin/sh
+# W619: /cache is only 40 MiB; bind the larger /data/dalvik-cache before zygote starts.
+BB=/system/xbin/busybox
+SRC=/cache/dalvik-cache
+DST=/data/dalvik-cache
+$BB mkdir -p "$DST"
+if [ ! -f "$DST/.migrated" ]; then
+  $BB cp -a "$SRC/." "$DST/" 2>/dev/null
+  $BB sync
+  $BB touch "$DST/.migrated"
+fi
+$BB mount -o bind "$DST" "$SRC"
+
+# WLAN supplicant control socket directory
+$BB mkdir -p /data/misc/wifi/wpa_supplicant
+$BB chown wifi:wifi /data/misc/wifi/wpa_supplicant
+$BB chmod 0770 /data/misc/wifi/wpa_supplicant

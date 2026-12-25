@@ -1,0 +1,6 @@
+#!/system/bin/sh
+# W619 vold leaves an unusable FUSE shell; mount the healthy vfat partition directly.
+BB=/system/xbin/busybox
+stop sdcard
+"$BB" umount /mnt/sdcard 2>/dev/null
+"$BB" mount -t vfat -o rw,uid=1023,gid=1023,fmask=0000,dmask=0000 /dev/block/mmcblk0p1 /mnt/sdcard

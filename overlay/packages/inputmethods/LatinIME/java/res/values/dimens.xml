@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- W619: 480px screen cannot fit stock 240dip preview backing + strip + keyboard. -->
+    <dimen name="key_preview_backing_height">220dip</dimen>
+</resources>

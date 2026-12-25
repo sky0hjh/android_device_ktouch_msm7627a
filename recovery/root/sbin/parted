@@ -1,0 +1,12 @@
+#!/sbin/sh
+# Transparent cold start: unpack the complete static tool into RAM on first use.
+T=/tmp/.w619-recovery-tools
+B=parted
+if [ ! -x "$T/$B" ]; then
+    mkdir -p "$T" || exit 1
+    F="$T/.$B.$$"
+    /sbin/unlzma -c "/sbin/$B.lzma" > "$F" || { rm -f "$F"; exit 1; }
+    chmod 755 "$F" || { rm -f "$F"; exit 1; }
+    mv "$F" "$T/$B" || { rm -f "$F"; exit 1; }
+fi
+exec "$T/$B" "$@"
