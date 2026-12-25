@@ -1,0 +1,14 @@
+diff --git a/Android.mk b/Android.mk
+index b05bb749c8b445050955840866552fc7117b78fc..c12b44fec6b45265a2b476ecd9fd524ba7467d8b 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -36,7 +36,9 @@ LOCAL_RESOURCE_DIR := $(LOCAL_PATH)/res
+ 
+ LOCAL_PROGUARD_FLAG_FILES := proguard.flags
+ 
++ifneq ($(W619_SLIM_APPS),true)
+ include $(BUILD_PACKAGE)
++endif
+ 
+ # Also build our test apk
+ include $(call all-makefiles-under,$(LOCAL_PATH))

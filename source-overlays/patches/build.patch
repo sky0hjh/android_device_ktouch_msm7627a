@@ -1,0 +1,15 @@
+diff --git a/core/Makefile b/core/Makefile
+index cfcec33f1a0ea8b30d46d666c95f66755b5154d3..64582dccf28f68f54b882118780a936f318cdf7e 100644
+--- a/core/Makefile
++++ b/core/Makefile
+@@ -771,6 +771,10 @@ $(TARGET_RECOVERY_ROOT_TIMESTAMP): $(INTERNAL_RECOVERY_FILES) \
+ 	        > $(TARGET_RECOVERY_ROOT_OUT)/default.prop
+ 	@echo Modifying default.prop
+ 	sed -i 's/ro.build.date.utc=.*/ro.build.date.utc=0/g' $(TARGET_RECOVERY_ROOT_OUT)/default.prop
++	# W619: recovery is a separate, trusted root environment. Keep the
++	# installed user system non-debuggable, but let recovery adbd stay root
++	# so it can execute /sbin/sh and the maintenance tools for Nandroid.
++	sed -i 's/^ro.debuggable=.*/ro.debuggable=1/' $(TARGET_RECOVERY_ROOT_OUT)/default.prop
+ 	@echo "----- Made recovery filesystem --------" $(TARGET_RECOVERY_ROOT_OUT)
+ 	@touch $(TARGET_RECOVERY_ROOT_TIMESTAMP)
+ 

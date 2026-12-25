@@ -1,0 +1,22 @@
+diff --git a/wifi/wifi.c b/wifi/wifi.c
+index 119252b9aa5cf5df3459ec99fa223b0c41c59539..30be1f13ca109da91772d834b27ec619d0b1f64d 100644
+--- a/wifi/wifi.c
++++ b/wifi/wifi.c
+@@ -93,6 +93,7 @@ static const char EXT_MODULE_PATH[] = WIFI_EXT_MODULE_PATH;
+ #define WIFI_DRIVER_FW_PATH_PARAM	"/sys/module/wlan/parameters/fwpath"
+ #endif
+ 
++/* W619: pass an absolute, writable supplicant control directory. */
+ static const char IFACE_DIR[]           = "/data/system/wpa_supplicant";
+ #ifdef WIFI_DRIVER_MODULE_PATH
+ static const char DRIVER_MODULE_NAME[]  = WIFI_DRIVER_MODULE_NAME;
+@@ -533,7 +534,8 @@ int update_ctrl_interface(const char *config_file) {
+     }
+ 
+     if (!strcmp(config_file, SUPP_CONFIG_FILE)) {
+-        property_get("wifi.interface", ifc, WIFI_TEST_INTERFACE);
++        /* W619: keep persisted configs aligned with the absolute path used by the HAL. */
++        strcpy(ifc, IFACE_DIR);
+     } else {
+         strcpy(ifc, CONTROL_IFACE_PATH);
+     }

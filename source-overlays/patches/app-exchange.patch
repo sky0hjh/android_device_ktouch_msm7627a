@@ -1,0 +1,14 @@
+diff --git a/Android.mk b/Android.mk
+index 443727e0cdb8630240814500cd493fb9b8ab4e06..de4d2f41176a491de0f435e2de27b1f336539f55 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -27,7 +27,9 @@ LOCAL_PROGUARD_FLAG_FILES := proguard.flags
+ 
+ LOCAL_EMMA_COVERAGE_FILTER += +com.android.exchange.*
+ 
++ifneq ($(W619_SLIM_APPS),true)
+ include $(BUILD_PACKAGE)
++endif
+ 
+ # additionally, build unit tests in a separate .apk
+  include $(call all-makefiles-under,$(LOCAL_PATH))

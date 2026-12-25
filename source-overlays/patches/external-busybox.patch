@@ -1,0 +1,319 @@
+diff --git a/.config-minimal b/.config-minimal
+index 5f30e995deddad50681c5ec379d76069bf2581e8..1396d26ff88e6a0099fa558f2d3a8fecaab9dc60 100644
+--- a/.config-minimal
++++ b/.config-minimal
+@@ -127,14 +127,14 @@ CONFIG_IOCTL_HEX2STR_ERROR=y
+ #
+ # CONFIG_FEATURE_SEAMLESS_XZ is not set
+ # CONFIG_FEATURE_SEAMLESS_LZMA is not set
+-CONFIG_FEATURE_SEAMLESS_BZ2=y
++# CONFIG_FEATURE_SEAMLESS_BZ2 is not set
+ CONFIG_FEATURE_SEAMLESS_GZ=y
+ # CONFIG_FEATURE_SEAMLESS_Z is not set
+ # CONFIG_AR is not set
+ # CONFIG_FEATURE_AR_LONG_FILENAMES is not set
+ # CONFIG_FEATURE_AR_CREATE is not set
+-CONFIG_BUNZIP2=y
+-CONFIG_BZIP2=y
++# CONFIG_BUNZIP2 is not set
++# CONFIG_BZIP2 is not set
+ CONFIG_CPIO=y
+ CONFIG_FEATURE_CPIO_O=y
+ # CONFIG_FEATURE_CPIO_P is not set
+@@ -145,29 +145,29 @@ CONFIG_GUNZIP=y
+ CONFIG_GZIP=y
+ CONFIG_FEATURE_GZIP_LONG_OPTIONS=y
+ CONFIG_GZIP_FAST=2
+-CONFIG_LZOP=y
++# CONFIG_LZOP is not set
+ # CONFIG_LZOP_COMPR_HIGH is not set
+ # CONFIG_RPM2CPIO is not set
+ # CONFIG_RPM is not set
+ CONFIG_TAR=y
+-CONFIG_FEATURE_TAR_CREATE=y
++# CONFIG_FEATURE_TAR_CREATE is not set
+ # CONFIG_FEATURE_TAR_AUTODETECT is not set
+-CONFIG_FEATURE_TAR_FROM=y
++# CONFIG_FEATURE_TAR_FROM is not set
+ # CONFIG_FEATURE_TAR_OLDGNU_COMPATIBILITY is not set
+ # CONFIG_FEATURE_TAR_OLDSUN_COMPATIBILITY is not set
+-CONFIG_FEATURE_TAR_GNU_EXTENSIONS=y
+-CONFIG_FEATURE_TAR_LONG_OPTIONS=y
++# CONFIG_FEATURE_TAR_GNU_EXTENSIONS is not set
++# CONFIG_FEATURE_TAR_LONG_OPTIONS is not set
+ # CONFIG_FEATURE_TAR_TO_COMMAND is not set
+ # CONFIG_FEATURE_TAR_UNAME_GNAME is not set
+-CONFIG_FEATURE_TAR_NOPRESERVE_TIME=y
++# CONFIG_FEATURE_TAR_NOPRESERVE_TIME is not set
+ # CONFIG_FEATURE_TAR_SELINUX is not set
+ # CONFIG_UNCOMPRESS is not set
+ CONFIG_UNLZMA=y
+ # CONFIG_FEATURE_LZMA_FAST is not set
+ # CONFIG_LZMA is not set
+-CONFIG_UNXZ=y
++# CONFIG_UNXZ is not set
+ # CONFIG_XZ is not set
+-CONFIG_UNZIP=y
++# CONFIG_UNZIP is not set
+ 
+ #
+ # Coreutils
+@@ -356,7 +356,7 @@ CONFIG_WHICH=y
+ #
+ # Editors
+ #
+-CONFIG_PATCH=y
++# CONFIG_PATCH is not set
+ # CONFIG_VI is not set
+ CONFIG_FEATURE_VI_MAX_LEN=0
+ # CONFIG_FEATURE_VI_8BIT is not set
+@@ -374,9 +374,9 @@ CONFIG_FEATURE_VI_MAX_LEN=0
+ CONFIG_AWK=y
+ # CONFIG_FEATURE_AWK_LIBM is not set
+ CONFIG_CMP=y
+-CONFIG_DIFF=y
+-CONFIG_FEATURE_DIFF_LONG_OPTIONS=y
+-CONFIG_FEATURE_DIFF_DIR=y
++# CONFIG_DIFF is not set
++# CONFIG_FEATURE_DIFF_LONG_OPTIONS is not set
++# CONFIG_FEATURE_DIFF_DIR is not set
+ # CONFIG_ED is not set
+ CONFIG_SED=y
+ CONFIG_FEATURE_ALLOW_EXEC=y
+@@ -538,9 +538,9 @@ CONFIG_DMESG=y
+ # CONFIG_FEATURE_FBSET_READMODE is not set
+ # CONFIG_FDFLUSH is not set
+ # CONFIG_FDFORMAT is not set
+-CONFIG_FDISK=y
+-CONFIG_FDISK_SUPPORT_LARGE_DISKS=y
+-CONFIG_FEATURE_FDISK_WRITABLE=y
++# CONFIG_FDISK is not set
++# CONFIG_FDISK_SUPPORT_LARGE_DISKS is not set
++# CONFIG_FEATURE_FDISK_WRITABLE is not set
+ # CONFIG_FEATURE_AIX_LABEL is not set
+ # CONFIG_FEATURE_SGI_LABEL is not set
+ # CONFIG_FEATURE_SUN_LABEL is not set
+@@ -567,8 +567,8 @@ CONFIG_HEXDUMP=y
+ # CONFIG_IPCRM is not set
+ # CONFIG_IPCS is not set
+ CONFIG_LOSETUP=y
+-CONFIG_LSPCI=y
+-CONFIG_LSUSB=y
++# CONFIG_LSPCI is not set
++# CONFIG_LSUSB is not set
+ CONFIG_MKSWAP=y
+ # CONFIG_FEATURE_MKSWAP_UUID is not set
+ CONFIG_MORE=y
+@@ -628,19 +628,19 @@ CONFIG_FEATURE_VOLUMEID_EXT=y
+ # Miscellaneous Utilities
+ #
+ # CONFIG_CONSPY is not set
+-CONFIG_LESS=y
++# CONFIG_LESS is not set
+ CONFIG_FEATURE_LESS_MAXLINES=65536
+ # CONFIG_FEATURE_LESS_BRACKETS is not set
+ # CONFIG_FEATURE_LESS_FLAGS is not set
+-CONFIG_FEATURE_LESS_MARKS=y
+-CONFIG_FEATURE_LESS_REGEXP=y
+-CONFIG_FEATURE_LESS_WINCH=y
++# CONFIG_FEATURE_LESS_MARKS is not set
++# CONFIG_FEATURE_LESS_REGEXP is not set
++# CONFIG_FEATURE_LESS_WINCH is not set
+ # CONFIG_FEATURE_LESS_ASK_TERMINAL is not set
+ # CONFIG_FEATURE_LESS_DASHCMD is not set
+ # CONFIG_FEATURE_LESS_LINENUMS is not set
+ CONFIG_NANDWRITE=y
+ CONFIG_NANDDUMP=y
+-CONFIG_SETSERIAL=y
++# CONFIG_SETSERIAL is not set
+ # CONFIG_UBIATTACH is not set
+ # CONFIG_UBIDETACH is not set
+ # CONFIG_UBIMKVOL is not set
+@@ -667,7 +667,7 @@ CONFIG_FEATURE_BEEP_LENGTH_MS=0
+ # CONFIG_FEATURE_CROND_CALL_SENDMAIL is not set
+ CONFIG_FEATURE_CROND_DIR=""
+ # CONFIG_CRONTAB is not set
+-CONFIG_DC=y
++# CONFIG_DC is not set
+ # CONFIG_FEATURE_DC_LIBM is not set
+ # CONFIG_DEVFSD is not set
+ # CONFIG_DEVFSD_MODLOAD is not set
+@@ -710,7 +710,7 @@ CONFIG_SETSID=y
+ CONFIG_STRINGS=y
+ # CONFIG_TASKSET is not set
+ # CONFIG_FEATURE_TASKSET_FANCY is not set
+-CONFIG_TIME=y
++# CONFIG_TIME is not set
+ # CONFIG_TIMEOUT is not set
+ CONFIG_TTYSIZE=y
+ # CONFIG_VOLNAME is not set
+@@ -880,21 +880,21 @@ CONFIG_FEATURE_MIME_CHARSET=""
+ # Process Utilities
+ #
+ # CONFIG_IOSTAT is not set
+-CONFIG_LSOF=y
++# CONFIG_LSOF is not set
+ # CONFIG_MPSTAT is not set
+ # CONFIG_NMETER is not set
+ # CONFIG_PMAP is not set
+ # CONFIG_POWERTOP is not set
+-CONFIG_PSTREE=y
++# CONFIG_PSTREE is not set
+ # CONFIG_PWDX is not set
+ # CONFIG_SMEMCAP is not set
+ CONFIG_UPTIME=y
+ # CONFIG_FEATURE_UPTIME_UTMP_SUPPORT is not set
+ CONFIG_FREE=y
+-CONFIG_FUSER=y
++# CONFIG_FUSER is not set
+ CONFIG_KILL=y
+ CONFIG_KILLALL=y
+-CONFIG_KILLALL5=y
++# CONFIG_KILLALL5 is not set
+ CONFIG_PGREP=y
+ CONFIG_PIDOF=y
+ CONFIG_FEATURE_PIDOF_SINGLE=y
+@@ -908,15 +908,15 @@ CONFIG_FEATURE_PS_LONG=y
+ # CONFIG_FEATURE_PS_UNUSUAL_SYSTEMS is not set
+ CONFIG_RENICE=y
+ CONFIG_BB_SYSCTL=y
+-CONFIG_TOP=y
+-CONFIG_FEATURE_TOP_CPU_USAGE_PERCENTAGE=y
+-CONFIG_FEATURE_TOP_CPU_GLOBAL_PERCENTS=y
++# CONFIG_TOP is not set
++# CONFIG_FEATURE_TOP_CPU_USAGE_PERCENTAGE is not set
++# CONFIG_FEATURE_TOP_CPU_GLOBAL_PERCENTS is not set
+ # CONFIG_FEATURE_TOP_SMP_CPU is not set
+-CONFIG_FEATURE_TOP_DECIMALS=y
++# CONFIG_FEATURE_TOP_DECIMALS is not set
+ # CONFIG_FEATURE_TOP_SMP_PROCESS is not set
+-CONFIG_FEATURE_TOPMEM=y
+-CONFIG_FEATURE_SHOW_THREADS=y
+-CONFIG_WATCH=y
++# CONFIG_FEATURE_TOPMEM is not set
++# CONFIG_FEATURE_SHOW_THREADS is not set
++# CONFIG_WATCH is not set
+ 
+ #
+ # Runit Utilities
+diff --git a/busybox-minimal.links b/busybox-minimal.links
+index 582e04fa82fa26defe92c7ddd60568e3e1057f0e..f655392d97390bf96d9828dd61e99bd424a98f0f 100644
+--- a/busybox-minimal.links
++++ b/busybox-minimal.links
+@@ -1,13 +1,9 @@
+ /bin/[
+ /bin/[[
+ /bin/ash
+-/bin/awk
+ /bin/basename
+ /bin/bbconfig
+ /sbin/blkid
+-/bin/bzcat
+-/bin/bzip2
+-/bin/bunzip2
+ /bin/cal
+ /bin/cat
+ /bin/catv
+@@ -25,12 +21,10 @@
+ /sbin/nandwrite
+ /bin/cut
+ /bin/date
+-/bin/dc
+ /bin/dd
+ /sbin/depmod
+ /sbin/devmem
+ /bin/df
+-/bin/diff
+ /bin/dirname
+ /bin/dmesg
+ /bin/dos2unix
+@@ -41,13 +35,11 @@
+ /bin/expand
+ /bin/expr
+ /bin/false
+-/sbin/fdisk
+ /bin/fgrep
+ /bin/find
+ /bin/fold
+ /bin/free
+ /sbin/freeramdisk
+-/bin/fuser
+ /bin/getopt
+ /bin/grep
+ /bin/groups
+@@ -60,19 +52,13 @@
+ /bin/install
+ /bin/kill
+ /bin/killall
+-/bin/killall5
+ /bin/length
+-/bin/less
+ /bin/ln
+ /sbin/losetup
+ /bin/ls
+ /bin/lsattr
+ /sbin/lsmod
+-/bin/lspci
+-/bin/lsusb
+ /bin/lzcat
+-/bin/lzop
+-/bin/lzopcat
+ /sbin/makedevs
+ /bin/md5sum
+ /bin/mkdir
+@@ -91,14 +77,12 @@
+ /bin/nice
+ /bin/nohup
+ /bin/od
+-/bin/patch
+ /bin/pgrep
+ /bin/pidof
+ /bin/pkill
+ /bin/printenv
+ /bin/printf
+ /bin/ps
+-/bin/pstree
+ /bin/pwd
+ /sbin/rdev
+ /bin/readlink
+@@ -114,7 +98,6 @@
+ /bin/sed
+ /bin/seq
+ /sbin/setconsole
+-/bin/setserial
+ /bin/setsid
+ /bin/sh
+ /bin/sha1sum
+@@ -132,11 +115,8 @@
+ /sbin/sysctl
+ /bin/tac
+ /bin/tail
+-/bin/tar
+ /bin/tee
+ /bin/test
+-/bin/time
+-/bin/top
+ /bin/touch
+ /bin/tr
+ /bin/true
+@@ -147,18 +127,15 @@
+ /bin/uniq
+ /bin/unix2dos
+ /bin/unlzma
+-/bin/unlzop
+-/bin/unxz
+-/bin/unzip
+ /bin/uptime
+ /bin/usleep
+ /bin/uudecode
+ /bin/uuencode
+-/bin/watch
+ /bin/wc
+ /bin/which
+ /bin/whoami
+ /bin/xargs
+-/bin/xzcat
+ /bin/yes
+ /bin/zcat
++/bin/tar
++/bin/awk

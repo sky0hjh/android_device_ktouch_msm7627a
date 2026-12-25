@@ -1,0 +1,14 @@
+diff --git a/Android.mk b/Android.mk
+index a9a231d70b92c9a45589b1dade45bb154fe328ee..fdcf69a3d0333619bb9fd7e481fe62cf91136aac 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -8,7 +8,9 @@ LOCAL_SRC_FILES := $(call all-java-files-under, src) \
+ LOCAL_PACKAGE_NAME := VoiceDialer
+ 
+ 
++ifneq ($(W619_SLIM_APPS),true)
+ include $(BUILD_PACKAGE)
++endif
+ 
+ # Use the following include to make our test apk.
+ include $(call all-makefiles-under,$(LOCAL_PATH))

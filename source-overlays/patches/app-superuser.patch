@@ -1,0 +1,17 @@
+diff --git a/Android.mk b/Android.mk
+index 3826f88d0279f063997cc09618c0d522dfb580ee..559e1bd05b0fec150fdd2e8a3ac754277b27084f 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -10,7 +10,12 @@ LOCAL_AAPT_INCLUDE_ALL_RESOURCES := true
+ 
+ LOCAL_CERTIFICATE := superuser
+ 
++# W619 ships the CM prebuilt Superuser 3.2. Building this source module too
++# produced an odex for a different APK, which was then left beside the
++# overwritten prebuilt and forced PackageManager to dexopt on every boot.
++ifneq ($(W619_PREBUILT_SUPERUSER),true)
+ include $(BUILD_PACKAGE)
++endif
+ 
+ ##
+ 
