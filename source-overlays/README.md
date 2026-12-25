@@ -1,19 +1,24 @@
 # W619 CM9 source overlays
 
-This independent repository holds every change that must be applied on top of
-the pinned CM9 source checkout for K-Touch W619. The CM9 source repositories
-themselves remain clean at their pinned `HEAD` commits.
+`device/ktouch/msm7627a/source-overlays/` holds every change that must be
+applied on top of the pinned CM9 source checkout for K-Touch W619. Keeping the
+payload under the device tree makes the device repository self-contained; the
+CM9 source repositories themselves remain clean at their pinned `HEAD` commits.
 
 ```sh
-./apply.sh /path/to/cm9
+device/ktouch/msm7627a/source-overlays/apply.sh
 # build while applied
-./revert.sh /path/to/cm9
+device/ktouch/msm7627a/source-overlays/revert.sh
 ```
 
 `apply.sh` checks and applies the binary-safe patches, then replaces generated
 configuration data wholesale where a diff would be fragile. `revert.sh`
 restores every touched CM repository to `HEAD` and removes the untracked
-overlays. No signing keys are stored here.
+overlays. Both scripts locate the CM9 root automatically relative to their own
+directory; an explicit alternate tree path can still be passed as argument one.
+No signing keys are stored here. Nothing in this directory is compiled directly
+by the Android build system; apply the overlays before building and revert
+them afterward.
 
 ## Retained changes and reasons
 

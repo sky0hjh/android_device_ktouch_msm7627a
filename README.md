@@ -16,6 +16,11 @@ the target-files package carries `RADIO/splash_touch.img`. The device
 releasetools extension adds it to the full OTA and writes the `splash` MTD
 partition near the end of installation.
 
+`source-overlays/` contains the audited CM9 source patches, generated data
+overlays and the `apply.sh` / `revert.sh` helpers. They remain data until
+applied to a clean CM9 checkout, so the build never compiles these files
+directly. The helper scripts locate the CM9 root from this device tree.
+
 The helper scripts expect to be run from the Android tree root:
 
 ```sh

@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
-ROOT=/home/LighTracer/android_cm9/cm9
+HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+ROOT=$(CDPATH= cd -- "$HERE/../../../.." && pwd)
 if [ "$#" -ge 1 ]; then ROOT=$1; fi
 for repo in \
   bionic bootable/recovery build dalvik development external/busybox external/e2fsprogs \

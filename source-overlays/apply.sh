@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
-ROOT=/home/LighTracer/android_cm9/cm9
-if [ "$#" -ge 1 ]; then ROOT=$1; fi
 HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+ROOT=$(CDPATH= cd -- "$HERE/../../../.." && pwd)
+if [ "$#" -ge 1 ]; then ROOT=$1; fi
 
 apply_patch() {
   git -C "$ROOT/$1" apply --binary "$HERE/patches/$2.patch"
